@@ -148,8 +148,8 @@ footer{padding:50px 20px 90px;text-align:center;opacity:.6}
 /* ============ EDIT THIS PART ============ */
 const CFG={
   her:"Bestie",                 // her name or nickname
-  me:"Your Name",               // your name
-  since:"2020-01-01",           // the day you became besties (YYYY-MM-DD), or "" to hide
+  me:"Kishan",               // your name
+  since:"2017-08-01",           // the day you became besties (YYYY-MM-DD), or "" to hide
   lines:[                       // lines that appear on the first screen
     "Today is all about you.",
     "I made you something, because you deserve to be stunned a little.",
@@ -165,9 +165,9 @@ const CFG={
     ["You’re real","Zero pretending. Just you, and it’s the best."]
   ],
   songs:[                       // file: put an mp3 in a /songs folder, e.g. "songs/one.mp3". Leave "" to open YouTube search instead.
-    {title:"Song name one",artist:"Artist",note:"This one is us on a road trip.",file:""},
-    {title:"Song name two",artist:"Artist",note:"Play this when you doubt yourself.",file:""},
-    {title:"Song name three",artist:"Artist",note:"Our 3 am dancing song.",file:""}
+    {title:"Song name one",artist:"Artist",note:"This one is us on a road trip.",file:"songs/one.mp3"},
+    {title:"Song name two",artist:"Artist",note:"Play this when you doubt yourself.",file:"songs/two.mp3"},
+    {title:"Song name three",artist:"Artist",note:"Our 3 am dancing song.",file:"songs/three.mp3"}
   ],
   letter:[
     "Dear My Bro (Sim),",
@@ -249,7 +249,7 @@ const hold=t=>{if(done)return;const p=Math.min(1,(t-hs)/1600);hb.style.setProper
 hb.addEventListener('pointerdown',()=>{if(done)return;hs=performance.now();hr=requestAnimationFrame(hold)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,()=>{if(!done){cancelAnimationFrame(hr);hb.style.setProperty('--p','0deg')}}));
 function reveal(){const t=CFG.letter.map((p,i)=>`<p${i===0||i===CFG.letter.length-1&&0?' class="hand"':''}>${p.replace('{her}',CFG.her)}</p>`).join('');
-$('#ltext').innerHTML=t+`<p class="hand">With all my love,<br>${CFG.me} 💗</p>`;$('#letter').classList.add('show');
+$('#ltext').innerHTML=t+`<p class="hand">With all my love & Friendship,<br>${CFG.me} 💗</p>`;$('#letter').classList.add('show');
 [0,500,1000,1600].forEach(d=>setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4),90),d));
 setTimeout(()=>$('#letter').scrollIntoView({behavior:'smooth',block:'center'}),400)}
 </script>
