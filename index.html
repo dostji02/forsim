@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Something for you 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b1030;--plum:#2f1b4d;--petal:#ff9ec4;--gold:#ffd27a;--mint:#9be8c8;--cream:#fff3e6;--lilac:#b9a2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#4a2a7a 0%,var(--night) 60%);color:var(--cream);font-family:'Fraunces',Georgia,serif;line-height:1.6;overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hand{font-family:'Caveat',cursive;font-weight:600}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+section{padding:96px 20px;max-width:980px;margin:0 auto;text-align:center}
+h2{font-size:clamp(30px,6vw,52px);font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+.sub{opacity:.8;max-width:46ch;margin:0 auto 36px}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 40%,#3b2266,var(--night));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity 1s,visibility 1s;text-align:center;padding:20px}
+#gate.gone{opacity:0;visibility:hidden}
+#bud{background:none;border:0;width:200px;animation:sway 3.5s ease-in-out infinite}
+#bud svg{width:100%;overflow:visible}
+#bud .p{transform-origin:50px 60px;transform:scale(.35);transition:transform 1.3s cubic-bezier(.2,1.4,.4,1)}
+#gate.open #bud .p{transform:scale(1)}
+#gate.open #bud{animation:none}
+@keyframes sway{50%{transform:rotate(3deg) translateY(-6px)}}
+#gate h1{font-size:clamp(28px,7vw,46px);font-weight:400;font-style:italic;margin:0}
+#gate p{margin:0;font-size:30px}
+
+/* hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#hero h1{font-size:clamp(56px,16vw,150px);line-height:.95;margin:0;font-weight:500;font-style:italic;letter-spacing:-.03em;background:linear-gradient(100deg,var(--petal),var(--gold) 55%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+#type{font-size:clamp(20px,3.6vw,28px);min-height:3.2em;margin:26px 0 0;max-width:30ch;transition:opacity .6s}
+.cue{margin-top:30px;font-size:26px;color:var(--gold);text-decoration:none;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* garden */
+#garden{position:relative;height:380px;border-radius:28px;overflow:hidden;cursor:crosshair;touch-action:manipulation;background:linear-gradient(#2a1748 0%,#3a2160 55%,#24351f 56%,#1b2a1b 100%);border:1px solid #ffffff22;user-select:none}
+#gmsg{position:absolute;top:18px;left:0;right:0;padding:0 16px;font-size:28px;color:var(--gold);pointer-events:none}
+.fl{position:absolute;width:80px;height:112px;animation:grow .9s cubic-bezier(.2,1.5,.4,1) both;transform-origin:50% 100%;pointer-events:none}
+.fl svg{width:100%;height:100%;overflow:visible}
+.fl b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--cream);color:#3a1f5e;padding:1px 12px;border-radius:99px;font-family:'Caveat',cursive;font-size:20px;font-weight:600}
+@keyframes grow{from{transform:scale(0) rotate(-20deg)}}
+.count{margin-top:14px;opacity:.75}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{perspective:900px;height:170px;background:none;border:0;padding:0}
+.card i{display:block;position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d;font-style:normal}
+.card.f i{transform:rotateY(180deg)}
+.card span{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:18px;border-radius:20px;font-size:19px}
+.card .a{background:var(--plum);border:1px solid #ffffff2a;font-family:'Caveat',cursive;font-size:28px;color:var(--petal)}
+.card .b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--petal),var(--gold));color:#3a1f5e}
+
+/* songs */
+.songs{display:grid;gap:12px;text-align:left}
+.song{display:flex;align-items:center;gap:16px;background:#ffffff0f;border:1px solid #ffffff1f;border-radius:18px;padding:16px 18px}
+.song .pl{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--petal);color:#3a1f5e;font-size:20px}
+.song h3{margin:0;font-size:20px;font-weight:500}
+.song small{opacity:.7}
+.song p{margin:4px 0 0;font-family:'Caveat',cursive;font-size:23px;color:var(--gold);line-height:1.15}
+.mini{margin-top:26px;background:none;border:1px solid var(--lilac);color:var(--lilac);padding:10px 22px;border-radius:99px}
+
+/* pass */
+#pass{width:min(380px,100%);margin:0 auto;padding:28px 26px;border-radius:24px;text-align:left;color:#3a1f5e;background:linear-gradient(135deg,#ffd7e8,#fff0c9 55%,#cbf5e4);box-shadow:0 30px 60px #0008;transition:transform .15s;transform-style:preserve-3d}
+#pass .hand{font-size:26px;margin:0}
+#pass h3{font-size:44px;line-height:1;margin:6px 0 16px;font-weight:500;font-style:italic}
+#pass ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+#pass li{background:#3a1f5e;color:var(--cream);border-radius:99px;padding:3px 14px;font-size:15px}
+#pass small{display:block;opacity:.75}
+
+/* finale */
+#heart{position:relative;width:150px;height:150px;border-radius:50%;border:0;font-size:58px;background:conic-gradient(var(--petal) var(--p,0deg),#ffffff1c 0);touch-action:none;user-select:none}
+#heart::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--night)}
+#heart span{position:relative;display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+#letter{max-height:0;overflow:hidden;opacity:0;transition:max-height 2s,opacity 2s;margin-top:10px}
+#letter.show{max-height:1600px;opacity:1}
+#letter div{max-width:56ch;margin:20px auto 0;padding:30px 26px;background:var(--cream);color:#3a1f5e;border-radius:6px;text-align:left;font-size:19px;box-shadow:0 20px 50px #0007;transform:rotate(-1deg)}
+#letter p{margin:0 0 14px}
+#letter .hand{font-size:32px;margin:0}
+footer{padding:50px 20px 90px;text-align:center;opacity:.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="lock">
+<canvas id="fx"></canvas>
+
+<div id="gate">
+  <h1 id="gtitle"></h1>
+  <button id="bud" aria-label="Tap to open your surprise"></button>
+  <p class="hand">tap the flower</p>
+</div>
+
+<main>
+<section id="hero">
+  <h1 id="hname"></h1>
+  <p id="type"></p>
+  <a class="cue" href="#garden-sec" aria-label="Scroll down">↓</a>
+</section>
+
+<section id="garden-sec">
+  <h2>Plant a garden</h2>
+  <p class="sub">Tap anywhere on the soil. Every flower that grows is a little something I know about you.</p>
+  <div id="garden" role="application" aria-label="Garden. Tap to plant flowers."><div id="gmsg" class="hand">tap the soil</div></div>
+  <p class="count" id="count">0 of 7 planted</p>
+</section>
+
+<section>
+  <h2>Why you’re my person</h2>
+  <p class="sub">Tap a card to turn it over.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>Songs that are you</h2>
+  <p class="sub">I picked each one thinking of you. Press play.</p>
+  <div class="songs" id="songs"></div>
+  <button class="mini" id="mbtn">Play the garden lullaby</button>
+</section>
+
+<section>
+  <h2>Your official bestie pass</h2>
+  <p class="sub">Move your finger or mouse over it.</p>
+  <div id="pass">
+    <p class="hand">Official bestie pass</p>
+    <h3 id="pname"></h3>
+    <ul id="ptags"></ul>
+    <small id="pdays"></small>
+    <small>Valid forever. No returns, no refunds.</small>
+  </div>
+</section>
+
+<section>
+  <h2>One last thing</h2>
+  <p class="sub">Press and hold the heart.</p>
+  <button id="heart" aria-label="Press and hold to open the letter"><span>💖</span></button>
+  <div id="letter" aria-live="polite"><div id="ltext"></div></div>
+</section>
+</main>
+<footer class="hand" id="foot" style="font-size:24px"></footer>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const CFG={
+  her:"Bestie",                 // her name or nickname
+  me:"Your Name",               // your name
+  since:"2020-01-01",           // the day you became besties (YYYY-MM-DD), or "" to hide
+  lines:[                       // lines that appear on the first screen
+    "Today is all about you.",
+    "I made you something, because you deserve to be stunned a little.",
+    "You make ordinary days feel like a movie."
+  ],
+  tags:["main character","my person","chaos partner","emotional support human","3 am call energy","best laugh ever","walking sunshine"],
+  reasons:[                     // [front, back]
+    ["You listen","Even when I ramble for an hour, you actually hear me."],
+    ["Your laugh","It is my favourite sound and it fixes bad days."],
+    ["You show up","Every time. Without being asked."],
+    ["Our jokes","Nobody else would ever understand them."],
+    ["You hype me","I believe in myself more because you do."],
+    ["You’re real","Zero pretending. Just you, and it’s the best."]
+  ],
+  songs:[                       // file: put an mp3 in a /songs folder, e.g. "songs/one.mp3". Leave "" to open YouTube search instead.
+    {title:"Song name one",artist:"Artist",note:"This one is us on a road trip.",file:""},
+    {title:"Song name two",artist:"Artist",note:"Play this when you doubt yourself.",file:""},
+    {title:"Song name three",artist:"Artist",note:"Our 3 am dancing song.",file:""}
+  ],
+  letter:[
+    "Dear {her},",
+    "I don’t say it enough, so here it is in writing: I’m so grateful you’re in my life.",
+    "You’ve seen me at my worst and stayed. You’ve made my best days even better. Whatever happens next, I’m on your side.",
+    "Thank you for being exactly you."
+  ]
+};
+/* ======================================== */
+const $=s=>document.querySelector(s),rand=a=>a[Math.floor(Math.random()*a.length)];
+const COL=['#ff8fb8','#ffd27a','#b9a2ff','#ff9f80','#9be8c8','#ffffff'];
+const flower=(c,n=8)=>{let p='';for(let i=0;i<n;i++)p+=`<ellipse cx="50" cy="36" rx="10" ry="22" fill="${c}" transform="rotate(${i*360/n} 50 60)"/>`;
+return `<svg viewBox="0 0 100 140"><path d="M50 72 C46 100 54 120 50 140" stroke="#6fcf97" stroke-width="5" fill="none"/><path d="M50 112 C32 108 28 96 28 96 C44 94 50 104 50 112Z" fill="#6fcf97"/><g class="p">${p}<circle cx="50" cy="60" r="11" fill="#ffb347"/></g></svg>`};
+document.title="For "+CFG.her+" 🌸";
+$('#gtitle').textContent="For "+CFG.her;
+$('#bud').innerHTML=flower('#ff8fb8',10);
+$('#hname').textContent=CFG.her;
+$('#pname').textContent=CFG.her;
+$('#foot').textContent="Made with love by "+CFG.me;
+$('#ptags').innerHTML=CFG.tags.slice(0,4).map(t=>`<li>${t}</li>`).join('');
+if(CFG.since){const d=Math.max(0,Math.floor((Date.now()-new Date(CFG.since))/864e5));$('#pdays').textContent=`Besties for ${d.toLocaleString()} days and counting`}
+
+/* effects canvas: falling petals + confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,P=[],C=[];
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still)for(let i=0;i<22;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:5+Math.random()*7,s:.4+Math.random()*.8,a:Math.random()*6,c:rand(COL.slice(0,3))});
+function burst(x,y,n=70){if(still)n=12;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=3+Math.random()*7;C.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:3+Math.random()*5,c:rand(COL),l:110,h:Math.random()>.5})}}
+(function tick(){cx.clearRect(0,0,W,H);
+P.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.a+=.02)*.6;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}cx.globalAlpha=.55;cx.fillStyle=p.c;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*.55,p.a,0,6.28);cx.fill()});
+C=C.filter(c=>c.l-->0);C.forEach(c=>{c.x+=c.vx;c.y+=c.vy;c.vy+=.22;c.vx*=.99;cx.globalAlpha=Math.min(1,c.l/40);cx.fillStyle=c.c;if(c.h){cx.font=c.r*3+'px serif';cx.fillText('♥',c.x,c.y)}else cx.fillRect(c.x,c.y,c.r,c.r)});
+requestAnimationFrame(tick)})();
+
+/* generative music-box lullaby */
+let ac,mg,on=false,tm,pos=3;const sc=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.9;const d=ac.createDelay();d.delayTime.value=.38;const f=ac.createGain();f.gain.value=.4;mg.connect(ac.destination);mg.connect(d);d.connect(f);f.connect(d);f.connect(ac.destination)}
+function step(){if(!on)return;if(Math.random()>.2){pos=Math.max(0,Math.min(sc.length-1,pos+rand([-2,-1,-1,1,1,2])));const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=sc[pos];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+2);o.connect(g);g.connect(mg);o.start(t);o.stop(t+2.1)}tm=setTimeout(step,480)}
+function music(v){initAudio();ac.resume();on=v;clearTimeout(tm);if(v)step();$('#mbtn').textContent=v?'Pause the garden lullaby':'Play the garden lullaby'}
+$('#mbtn').onclick=()=>music(!on);
+
+/* gate */
+$('#bud').onclick=()=>{const g=$('#gate');if(g.classList.contains('open'))return;g.classList.add('open');music(true);burst(innerWidth/2,innerHeight/2,90);
+setTimeout(()=>{g.classList.add('gone');document.body.classList.remove('lock');burst(innerWidth/2,innerHeight/3,60);startType()},1700)};
+
+/* typed lines */
+function startType(){const el=$('#type');let i=0;const go=()=>{el.style.opacity=0;setTimeout(()=>{el.textContent=CFG.lines[i++%CFG.lines.length];el.style.opacity=1},600)};go();setInterval(go,4800)}
+
+/* garden */
+const gd=$('#garden');let n=0,bag=[];
+gd.addEventListener('pointerdown',e=>{const r=gd.getBoundingClientRect();let x=e.clientX-r.left,y=Math.max(150,Math.min(r.height-4,e.clientY-r.top));
+if(!bag.length)bag=[...CFG.tags].sort(()=>Math.random()-.5);
+const f=document.createElement('div');f.className='fl';f.style.cssText=`left:${x-40}px;top:${y-112}px;z-index:${Math.round(y)};transform:scale(${.85+Math.random()*.4})`;
+f.innerHTML=flower(rand(COL),6+Math.floor(Math.random()*5))+`<b>${bag.pop()}</b>`;gd.appendChild(f);n++;
+$('#count').textContent=n+(n>=7?' planted. A whole garden!':' of 7 planted');burst(e.clientX,e.clientY,14);
+$('#gmsg').textContent=n>=7?'Look at that. A garden, because of you.':'keep going…';if(n===7)burst(innerWidth/2,innerHeight/2,140)});
+
+/* reason cards */
+$('#cards').innerHTML=CFG.reasons.map(r=>`<button class="card" aria-label="${r[0]}"><i><span class="a">${r[0]}</span><span class="b">${r[1]}</span></i></button>`).join('');
+document.querySelectorAll('.card').forEach(c=>c.onclick=e=>{c.classList.toggle('f');burst(e.clientX,e.clientY,10)});
+
+/* songs */
+let cur=null,curBtn=null;
+$('#songs').innerHTML=CFG.songs.map((s,i)=>`<div class="song"><button class="pl" data-i="${i}" aria-label="Play ${s.title}">▶</button><div><h3>${s.title} <small>${s.artist}</small></h3><p>${s.note}</p></div></div>`).join('');
+document.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{const s=CFG.songs[b.dataset.i];
+if(!s.file){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.title+' '+s.artist),'_blank');return}
+if(cur){cur.pause();curBtn.textContent='▶';if(curBtn===b){cur=null;return}}
+if(on)music(false);cur=new Audio(s.file);cur.play();curBtn=b;b.textContent='❚❚';cur.onended=()=>{b.textContent='▶'}});
+
+/* pass tilt */
+const ps=$('#pass');
+ps.addEventListener('pointermove',e=>{const r=ps.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ps.style.transform=`perspective(700px) rotateY(${x*24}deg) rotateX(${-y*24}deg)`});
+ps.addEventListener('pointerleave',()=>ps.style.transform='');
+
+/* hold the heart */
+const hb=$('#heart');let hs=0,hr=0,done=false;
+const hold=t=>{if(done)return;const p=Math.min(1,(t-hs)/1600);hb.style.setProperty('--p',p*360+'deg');if(p>=1){done=true;reveal();return}hr=requestAnimationFrame(hold)};
+hb.addEventListener('pointerdown',()=>{if(done)return;hs=performance.now();hr=requestAnimationFrame(hold)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,()=>{if(!done){cancelAnimationFrame(hr);hb.style.setProperty('--p','0deg')}}));
+function reveal(){const t=CFG.letter.map((p,i)=>`<p${i===0||i===CFG.letter.length-1&&0?' class="hand"':''}>${p.replace('{her}',CFG.her)}</p>`).join('');
+$('#ltext').innerHTML=t+`<p class="hand">With all my love,<br>${CFG.me} 💗</p>`;$('#letter').classList.add('show');
+[0,500,1000,1600].forEach(d=>setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4),90),d));
+setTimeout(()=>$('#letter').scrollIntoView({behavior:'smooth',block:'center'}),400)}
+</script>
+</body>
+</html>
